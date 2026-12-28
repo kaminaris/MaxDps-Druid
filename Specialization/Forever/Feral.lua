@@ -25,7 +25,7 @@ function Druid:Feral()
     end
 
     --st bear
-    if (form == 5) and MaxDps:SmartAoe() <= 1 then
+    if (form == 5 or form == 8) and MaxDps:SmartAoe() <= 1 then
         if (not MaxDps.IsTrackedAuraActive(770)) and not MaxDps.IsSpellOnCooldown(770, true) then return 770 end --  Faerie Fire
         if (not MaxDps.IsTrackedAuraActive(99)) and not MaxDps.IsSpellOnCooldown(99, true) then return 99 end --  Demoralizing Roar
         if not MaxDps.IsSpellOnCooldown(407995, true) then return 407995 end --  Primal Bite
@@ -35,7 +35,7 @@ function Druid:Feral()
     end
 
     --aoe bear
-    if (form == 5) and MaxDps:SmartAoe() > 1 then
+    if (form == 5 or form == 8) and MaxDps:SmartAoe() > 1 then
         if not MaxDps.IsSpellOnCooldown(779, true) then return 779 end --  Swipe
         if (not MaxDps.IsTrackedAuraActive(770)) and not MaxDps.IsSpellOnCooldown(770, true) then return 770 end --  Faerie Fire
         if (not MaxDps.IsTrackedAuraActive(99)) and not MaxDps.IsSpellOnCooldown(99, true) then return 99 end --  Demoralizing Roar
